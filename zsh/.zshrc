@@ -58,3 +58,6 @@ fi
 if [ -f "/etc/profiles/per-user/aristide/etc/profile.d/hm-session-vars.sh" ]; then
   source "/etc/profiles/per-user/aristide/etc/profile.d/hm-session-vars.sh"
 fi
+
+# sentry
+fpath=("/home/aristide/.local/share/zsh/site-functions" $fpath); if [[ -o interactive ]]; then if ! (( $+functions[compdef] )); then autoload -Uz compinit; compinit; fi; autoload -Uz _sentry; compdef _sentry sentry; fi
