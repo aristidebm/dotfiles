@@ -76,4 +76,10 @@ export ELECTRON_OZONE_PLATFORM_HINT=auto
 # Usefull for qt applications (qutebrowser for example)
 export QT_QPA_PLATFORM=wayland
 
+# Make npm follow freedesktop group directory specification
+
+export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
+export NPM_CONFIG_CACHE="$XDG_CACHE_HOME/npm"
+export PATH="$HOME/npm/bin:$PATH"
+
 mango

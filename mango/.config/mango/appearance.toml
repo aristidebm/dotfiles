@@ -7,20 +7,20 @@ tag_animation_direction = 0
 scroller_proportion_preset = [0.5, 0.8, 1.0]
 edge_scroller_pointer_focus = 0
 circle_layout = [
-    "scroller",
-    "vertical_scroller",
     "monocle",
     "deck",
+    "scroller",
+    "vertical_scroller",
     "vertical_deck",
-    "tile",
-    "grid",
-    "center_tile",
-    "vertical_tile",
-    "right_tile",
-    "vertical_grid",
-    "dwindle",
-    "fair",
-    "vertical_fair",
+    # "grid",
+    # "tile",
+    # "center_tile",
+    # "vertical_tile",
+    # "right_tile",
+    # "vertical_grid",
+    # "dwindle",
+    # "fair",
+    # "vertical_fair",
 ]
 border_px = 2
 root_color = "$black"

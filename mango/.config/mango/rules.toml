@@ -46,8 +46,8 @@ app_id = "zenity"
 
 [[rule.tag_rule]]
 id = 1
-layout_name = "vertical_scroller"
+layout_name = "monocle"
 
 [[rule.tag_rule]]
 id = 2
-layout_name = "scroller"
+layout_name = "monocle"
