@@ -72,4 +72,11 @@
       };
     };
   };
+
+  services.ollama = {
+    enable = true;
+    acceleration = "vulkan";
+    host = "127.0.0.1";
+    port = 11434;
+  };
 }

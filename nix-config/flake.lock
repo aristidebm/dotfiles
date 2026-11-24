@@ -47,11 +47,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1790128814,
-        "narHash": "sha256-6Gm9q+wW3E4Ey4F6wEbJAwaMsEK6hvCYfTW7yY64ZfA=",
+        "lastModified": 1795366757,
+        "narHash": "sha256-Tp4Kh4R7ID1f2mMCDlb2PiFQ/DZZsnXB2u2juWN+TT4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "0b2f1129177f70c5f0f5d88bb53c49ca47d0bfc0",
+        "rev": "3b8140d21fa0a70b1b38c2ed29853dfe686234a6",
         "type": "github"
       },
       "original": {
@@ -81,6 +81,26 @@
         "owner": "mangowm",
         "repo": "mango",
         "type": "github"
+      }
+    },
+    "nix-secrets": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795502228,
+        "narHash": "sha256-4wZlktSQ8weXlYpArR3PCzhhilCNcnWc080/btn6kWs=",
+        "ref": "refs/heads/main",
+        "rev": "b3025b6b5e51e32d6c73e842d2fe2dbf50165788",
+        "revCount": 4,
+        "type": "git",
+        "url": "ssh://git@gitlab.com/aristidebm/nix-secrets.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@gitlab.com/aristidebm/nix-secrets.git"
       }
     },
     "nixpkgs": {
@@ -118,6 +138,7 @@
       "inputs": {
         "home-manager": "home-manager",
         "mangowm": "mangowm",
+        "nix-secrets": "nix-secrets",
         "nixpkgs": "nixpkgs"
       }
     },

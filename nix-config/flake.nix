@@ -11,12 +11,17 @@
       url = "github:mangowm/mango";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-secrets = {
+      url = "git+ssh://git@gitlab.com/aristidebm/nix-secrets.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
     nixpkgs,
     home-manager,
     mangowm,
+    nix-secrets,
     ...
   }:
 
@@ -35,10 +40,6 @@
     };
   in
   {
-    inherit homeModules;
-
-    nixosModules.default = ./configuration.nix;
-
     # Portable, standalone home-manager configuration for non-NixOS systems.
     # Shares ./home with the NixOS module below.
     homeConfigurations."aristide@x86_64-linux" = home-manager.lib.homeManagerConfiguration {
@@ -56,6 +57,7 @@
       modules = [
         ./configuration.nix
         ./hosts/workstation.nix
+        nix-secrets.nixosModules.default
         home-manager.nixosModules.home-manager
         {
           home-manager = {
@@ -69,7 +71,6 @@
               homeModules.mango
             ];
             backupFileExtension = "backup";
-            # backupCommand = "";
             users.aristide = homeModules.default;
           };
         }
