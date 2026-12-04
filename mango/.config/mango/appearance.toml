@@ -7,10 +7,10 @@ tag_animation_direction = 0
 scroller_proportion_preset = [0.5, 0.8, 1.0]
 edge_scroller_pointer_focus = 0
 circle_layout = [
-    "monocle",
-    "deck",
     "scroller",
     "vertical_scroller",
+    "monocle",
+    "deck",
     "vertical_deck",
     # "grid",
     # "tile",
