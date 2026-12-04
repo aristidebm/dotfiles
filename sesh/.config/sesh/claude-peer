@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+
+exec claude --append-system-prompt-file "$HOME/.config/sesh/claude-peer.md" "$@"
