@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  pkgsUnstable,
   ...
 }:
 
@@ -40,7 +41,7 @@
   };
 
   home.packages = builtins.attrValues {
-     inherit(pkgs)
+     inherit(pkgsUnstable)
        # programming toolchains / LSP
        devenv
        ast-grep
@@ -70,6 +71,7 @@
        typescript-language-server
        typst
        uv
+       difftastic
      ;
     };
 }

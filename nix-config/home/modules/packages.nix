@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, pkgsUnstable, ... }:
 
 let
   habits = pkgs.callPackage ./custom/habits.nix { };
@@ -7,6 +7,8 @@ let
   pomodoro = pkgs.callPackage ./custom/pomodoro.nix { };
   apic = pkgs.callPackage ./custom/apic.nix { };
   deja = pkgs.callPackage ./custom/deja-vu.nix { };
+
+  yt-dlp = pkgsUnstable.yt-dlp;
 
   mpv = pkgs.mpv.override {
     scripts = builtins.attrValues {
@@ -124,7 +126,6 @@ in
       wf-recorder
       wireshark-cli
       wl-clipboard
-      yt-dlp
 
       # keyboard remapping
       kanata
@@ -142,6 +143,9 @@ in
       # overridden builds
       mpv
       zathura-full
+
+      # unstable packages
+      yt-dlp
     ;
   });
 }
