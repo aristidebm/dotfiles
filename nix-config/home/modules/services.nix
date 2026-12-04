@@ -33,28 +33,6 @@
       };
     };
 
-    # mpd-mpris is intentionally absent here: the package itself ships both a
-    # systemd unit (lib/systemd/user) and an XDG autostart entry which
-    # systemd-xdg-autostart-generator starts. Adding another unit here used to
-    # create a second instance (org.mpris.MediaPlayer2.mpd.instance<pid>) and
-    # made MPD appear twice in MPRIS clients.
-
-    emacs = {
-      Unit = {
-        Description = "Emacs: the extensible, self-documenting text editor";
-        After = [ "graphical-session.target" ];
-        PartOf = [ "graphical-session.target" ];
-      };
-      Service = {
-        Type = "exec";
-        ExecStart = "${pkgs.emacs}/bin/emacs --fg-daemon";
-        Restart = "on-failure";
-      };
-      Install = {
-        WantedBy = [ "default.target" ];
-      };
-    };
-
     kanata = {
       Unit = {
         Description = "Kanata keyboard remapper";
@@ -72,11 +50,15 @@
       };
     };
   };
-
-  services.ollama = {
-    enable = true;
-    acceleration = "vulkan";
-    host = "127.0.0.1";
-    port = 11434;
+  services = {
+    emacs = {
+      enable = true;
+    };
+    ollama = {
+      enable = true;
+      acceleration = "vulkan";
+      host = "127.0.0.1";
+      port = 11434;
+    };
   };
 }
