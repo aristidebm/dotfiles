@@ -267,6 +267,9 @@
 (use-package yasnippet-snippets
   :after yasnippet)
 
+(use-package nix-ts-mode
+  :mode "\\.nix\\'")
+
 (setq treesit-language-source-alist
       '((bash "https://github.com/tree-sitter/tree-sitter-bash")
         (c "https://github.com/tree-sitter/tree-sitter-c")
@@ -325,16 +328,6 @@
                  ("\\.tsx\\'"          . tsx-ts-mode)
                  ("\\.ya?ml\\'"        . yaml-ts-mode)))
   (add-to-list 'auto-mode-alist entry))
-
-(use-package nix-ts-mode
-  :mode "\\.nix\\'")
-
-(use-package eat
-  :defer t
-  :hook (eshell-load . eat-eshell-mode))
-
-(use-package exec-path-from-shell
-  :hook (after-init . exec-path-from-shell-initialize))
 
 (use-package org
   :ensure nil
@@ -409,7 +402,7 @@
       :prepend t
       :empty-lines 1)
      ("m" "Meeting" entry (file+headline org-default-notes-file "Meetings")
-      "* MEETING with %^{Subject} :meeting:
+      "* MEETING %^{Subject} :meeting:
             SCHEDULED: %^T"
       :prepend t
       :immediate-finish t)
@@ -473,6 +466,13 @@
   :defer t
   :custom
   (ob-mermaid-cli-path "mmdc"))
+
+(use-package eat
+  :defer t
+  :hook (eshell-load . eat-eshell-mode))
+
+(use-package exec-path-from-shell
+  :hook (after-init . exec-path-from-shell-initialize))
 
 (use-package transient
   :defer t

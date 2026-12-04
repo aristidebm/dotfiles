@@ -25,10 +25,10 @@
   - [[#eglot][Eglot]]
   - [[#sideline-flymake][Sideline-flymake]]
   - [[#yasnippet][Yasnippet]]
-  - [[#tree-sitter][Tree-Sitter]]
   - [[#language-modes][Language modes]]
-  - [[#terminal][Terminal]]
+  - [[#tree-sitter][Tree-Sitter]]
   - [[#org-mode][Org Mode]]
+  - [[#terminal][Terminal]]
 - [[#version-control][Version Control]]
   - [[#magit][Magit]]
   - [[#diff-hl][Diff-hl]]
@@ -468,6 +468,14 @@ When Corfu shows a candidate, Tab completes it first; otherwise Tab moves throug
   :after yasnippet)
 #+end_src
 
+** Language modes
+Modes that do not ship with Emacs. =nix-ts-mode= is a separate package (it needs installing).
+
+#+begin_src emacs-lisp
+(use-package nix-ts-mode
+  :mode "\\.nix\\'")
+#+end_src
+
 ** Tree-Sitter
 Built in since Emacs 29. Grammars are compiled from source (a C compiler is required).
 Explore a buffer's syntax tree with =M-x treesit-explore-mode=.
@@ -531,32 +539,6 @@ Explore a buffer's syntax tree with =M-x treesit-explore-mode=.
                  ("\\.tsx\\'"          . tsx-ts-mode)
                  ("\\.ya?ml\\'"        . yaml-ts-mode)))
   (add-to-list 'auto-mode-alist entry))
-#+end_src
-
-** Language modes
-Modes that do not ship with Emacs. =nix-ts-mode= is a separate package (it needs installing).
-
-#+begin_src emacs-lisp
-(use-package nix-ts-mode
-  :mode "\\.nix\\'")
-#+end_src
-
-** Terminal
-*** Eat
-Terminal emulator inside Emacs, hooked into Eshell.
-
-#+begin_src emacs-lisp
-(use-package eat
-  :defer t
-  :hook (eshell-load . eat-eshell-mode))
-#+end_src
-
-*** Exec-path-from-shell
-Makes Emacs use the =PATH= from your shell (needed so Eglot finds gopls, rust-analyzer, pyrefly, ...).
-
-#+begin_src emacs-lisp
-(use-package exec-path-from-shell
-  :hook (after-init . exec-path-from-shell-initialize))
 #+end_src
 
 ** Org Mode
@@ -639,7 +621,7 @@ For templates use =C-c C-,=.
           :prepend t
           :empty-lines 1)
          ("m" "Meeting" entry (file+headline org-default-notes-file "Meetings")
-          "* MEETING with %^{Subject} :meeting:
+          "* MEETING %^{Subject} :meeting:
                 SCHEDULED: %^T"
           :prepend t
           :immediate-finish t)
@@ -722,6 +704,24 @@ Prettier headings, lists and tables.
   :defer t
   :custom
   (ob-mermaid-cli-path "mmdc"))
+#+end_src
+
+** Terminal
+*** Eat
+Terminal emulator inside Emacs, hooked into Eshell.
+
+#+begin_src emacs-lisp
+(use-package eat
+  :defer t
+  :hook (eshell-load . eat-eshell-mode))
+#+end_src
+
+*** Exec-path-from-shell
+Makes Emacs use the =PATH= from your shell (needed so Eglot finds gopls, rust-analyzer, pyrefly, ...).
+
+#+begin_src emacs-lisp
+(use-package exec-path-from-shell
+  :hook (after-init . exec-path-from-shell-initialize))
 #+end_src
 
 * Version Control
