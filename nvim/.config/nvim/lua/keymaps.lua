@@ -18,9 +18,9 @@ vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
 
 -- Source http://vimcasts.org/episodes/the-edit-command/
-vim.keymap.set('c', '%%', function()
-    return vim.fn.fnameescape(vim.fn.expand('%:h')) .. '/'
-end, { expr = true })
+-- vim.keymap.set('c', '%%', function()
+--     return vim.fn.fnameescape(vim.fn.expand('%:h')) .. '/'
+-- end, { expr = true })
 
 local function edit_from_current_dir()
   local dir = vim.fn.expand('%:p:h')
@@ -28,9 +28,6 @@ local function edit_from_current_dir()
 end
 
 vim.keymap.set({'n'}, '<C-x><C-f>', edit_from_current_dir)
-
--- use Q to run a macro in selection mode
-vim.keymap.set("x", "Q", function() vim.cmd.norm("Q") end)
 
 -- Quickfix list management
 -- Navigate quickfix list like diagnonstics list with [q and ]q
