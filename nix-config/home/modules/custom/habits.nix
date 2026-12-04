@@ -3,12 +3,12 @@
   lib,
   fetchFromGitHub,
   buildGoModule,
-  go_1_25,
+  go_1_26,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "habits";
-  go = go_1_25;
+  go = go_1_26;
   version = "0.1.0";
   vendorHash = "sha256-0FPXA2/E92L/0P4c4VZ5c2aAOZwL03nKgPZHDceJMas=";
   src = fetchFromGitHub {
