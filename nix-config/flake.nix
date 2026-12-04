@@ -2,7 +2,8 @@
   description = "NixOS from scratch";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs?ref=nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -15,19 +16,32 @@
       url = "git+ssh://git@gitlab.com/aristidebm/nix-secrets.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    neovim-nightly-overlay = {
+      url = "github:nix-community/neovim-nightly-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
     nixpkgs,
+    nixpkgs-unstable,
     home-manager,
     mangowm,
     nix-secrets,
+    neovim-nightly-overlay,
     ...
   }:
 
   let
     system = "x86_64-linux";
     pkgs = nixpkgs.legacyPackages.${system};
+    pkgsUnstable = import nixpkgs-unstable {
+      inherit system;
+      config.allowUnfree = true;
+    };
+    homeExtraSpecialArgs = {
+      inherit neovim-nightly-overlay pkgsUnstable;
+    };
     homeModules = {
       default = ./home;
       mango = mangowm.hmModules.mango;
@@ -44,8 +58,7 @@
     # Shares ./home with the NixOS module below.
     homeConfigurations."aristide@x86_64-linux" = home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
-      extraSpecialArgs = {
-      };
+      extraSpecialArgs = homeExtraSpecialArgs;
       modules = [
         homeModules.mango
         homeModules.standalone
@@ -71,6 +84,7 @@
               homeModules.mango
             ];
             backupFileExtension = "backup";
+            extraSpecialArgs = homeExtraSpecialArgs;
             users.aristide = homeModules.default;
           };
         }
