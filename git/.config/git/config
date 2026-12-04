@@ -41,7 +41,8 @@
     mr = ""
 	delta = !git diff | delta
     ; review = !sh -c 'git diff -U10 "$@" | git-hunk-review > review-$(date +%Y%m%d-%H%M%S).diff' -
-    review = !tuicr
+    review = !plannotator review &; disown
+    ; review = !tuicr
 	whitespace = "!f() {\n    git diff --check > /tmp/git-ws.$$;\n    if [ -s /tmp/git-ws.$$ ]; then\n        vim -q /tmp/git-ws.$$;\n    else\n        echo \"✔ No whitespace errors\";\n    fi;\n    rm -f /tmp/git-ws.$$;\n}; f"
 	task = "!f() { wt switch --no-cd \"$@\"; }; f"
 	flog = !git --no-pager log --oneline | fzf --reverse \\\n  --preview \"git show {1} | bat --style=numbers --color=always --paging=never -l diff\" \\\n  --preview-window=right:70% \\\n  --bind \"ctrl-u:preview-half-page-up,ctrl-d:preview-half-page-down\" \\\n  --bind \"enter:execute(git show {1} > /tmp/commit.diff && vim /tmp/commit.diff)\"
