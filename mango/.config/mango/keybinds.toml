@@ -11,7 +11,10 @@
 "SUPER+d" = "spawn,qs ipc call AppLauncher toggle"
 "SUPER+c" = "spawn,qs ipc call NotificationServer toggleCenter"
 "SUPER+m" = "spawn,qs ipc call mpris toggle"
-"SUPER+v" = "spawn,voxtype record toggle"
+# "SUPER+v" = "spawn,voxtype record toggle"
+# "SUPER+v" = "spawn,/nix/store/q8n582awpxr6jpzmir9bz7gvf5p809wl-handy-0.10.0/bin/handy --toggle-transcription"
+"SUPER+v" = "spawn,pkill -USR2 -f handy"
+
 
 "SUPER+q" = "killclient"
 "SUPER+space" = "togglemaximizescreen"
