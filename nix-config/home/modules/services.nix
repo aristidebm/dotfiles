@@ -60,5 +60,11 @@
       host = "127.0.0.1";
       port = 11434;
     };
+    handy = {
+      enable = true;
+      # Handy's own flake package omits sqlite from buildInputs, so linking
+      # fails with "cannot find -lsqlite3". The nixpkgs package includes it.
+      package = pkgs.handy;
+    };
   };
 }

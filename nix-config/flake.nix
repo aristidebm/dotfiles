@@ -2,6 +2,8 @@
   description = "NixOS from scratch";
 
   inputs = {
+    # Used only to constrain transitive flake inputs (see handy/bun2nix below).
+    systems.url = "github:nix-systems/x86_64-linux";
     nixpkgs.url = "github:NixOS/nixpkgs?ref=nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs?ref=nixos-unstable";
     home-manager = {
@@ -20,6 +22,15 @@
       url = "github:nix-community/neovim-nightly-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    handy = {
+      url = "github:cjpais/Handy";
+      inputs.nixpkgs.follows = "nixpkgs";
+      # Handy's bun2nix input probes every system in bun2nix's `systems` input
+      # (nix-systems/default includes x86_64-darwin). Nixpkgs 26.11 dropped
+      # x86_64-darwin, so that probe makes eval fail even on Linux. Constrain
+      # bun2nix to this host's system via the root `systems` input above.
+      inputs.bun2nix.inputs.systems.follows = "systems";
+    };
   };
 
   outputs = {
@@ -29,6 +40,7 @@
     mangowm,
     nix-secrets,
     neovim-nightly-overlay,
+    handy,
     ...
   }:
 
@@ -45,6 +57,7 @@
     homeModules = {
       default = ./home;
       mango = mangowm.hmModules.mango;
+      handy = handy.homeManagerModules.default;
       standalone = {
         imports = [
           ./home
@@ -61,6 +74,7 @@
       extraSpecialArgs = homeExtraSpecialArgs;
       modules = [
         homeModules.mango
+        homeModules.handy
         homeModules.standalone
       ];
     };
@@ -82,6 +96,7 @@
             useUserPackages = true;
             sharedModules = [
               homeModules.mango
+              homeModules.handy
             ];
             backupFileExtension = "backup";
             extraSpecialArgs = homeExtraSpecialArgs;
