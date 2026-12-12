@@ -31,6 +31,10 @@
       # bun2nix to this host's system via the root `systems` input above.
       inputs.bun2nix.inputs.systems.follows = "systems";
     };
+    helium = {
+      url = "github:schembriaiden/helium-browser-nix-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
