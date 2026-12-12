@@ -103,6 +103,7 @@ in
       sesh
       telegram-desktop
       tor-browser
+      zed-editor
       ttyper
       xdg-utils
 

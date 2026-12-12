@@ -72,6 +72,8 @@
        typst
        uv
        difftastic
+       paseo-desktop
+       glab-tui
      ;
     };
 }
