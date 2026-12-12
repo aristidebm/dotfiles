@@ -97,6 +97,7 @@ in
 
       # system / productivity
       fastfetch
+      helium
       keepassxc
       obs-studio
       onlyoffice-desktopeditors

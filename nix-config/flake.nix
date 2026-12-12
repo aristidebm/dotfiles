@@ -45,6 +45,7 @@
     nix-secrets,
     neovim-nightly-overlay,
     handy,
+    helium,
     ...
   }:
 
@@ -56,7 +57,7 @@
       config.allowUnfree = true;
     };
     homeExtraSpecialArgs = {
-      inherit neovim-nightly-overlay pkgsUnstable;
+      inherit neovim-nightly-overlay pkgsUnstable helium;
     };
     homeModules = {
       default = ./home;
