@@ -1,4 +1,11 @@
+multiplexer = "rex"
+
 import = ["$XDG_DATA_HOME/sesh/private.toml"]
+
+[[session]]
+name = "Downloads"
+path = "~/Downloads"
+startup_command = "vifm ."
 
 [[session]]
 name = "ssh"
@@ -16,5 +23,5 @@ path = "~/Documents/Computers/Operating-Systems/OSTEP"
 startup_command = "emacsclient -c ~/Documents/Notes/personal/Learning/OSTEP/ & ; disown"
 
 [[session]]
-name = "default"
+name = "home"
 path = "~"

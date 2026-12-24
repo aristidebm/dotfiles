@@ -7,7 +7,7 @@ let
   pomodoro = pkgs.callPackage ./custom/pomodoro.nix { };
   apic = pkgs.callPackage ./custom/apic.nix { };
   deja = pkgs.callPackage ./custom/deja-vu.nix { };
-
+  sesh = pkgs.callPackage ./custom/sesh.nix { };
   yt-dlp = pkgsUnstable.yt-dlp;
 
   mpv = pkgs.mpv.override {
@@ -101,7 +101,6 @@ in
       keepassxc
       obs-studio
       onlyoffice-desktopeditors
-      sesh
       telegram-desktop
       tor-browser
       zed-editor
@@ -136,6 +135,7 @@ in
     inherit
       # custom tools (packaged from aristidebm repos)
       apic
+      sesh
       dbcli
       habits
       pomodoro
