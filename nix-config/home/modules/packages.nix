@@ -1,4 +1,4 @@
-{ pkgs, pkgsUnstable, ... }:
+{ pkgs, pkgsUnstable, rexia, ... }:
 
 let
   habits = pkgs.callPackage ./custom/habits.nix { };
@@ -149,5 +149,8 @@ in
       # unstable packages
       yt-dlp
     ;
+
+    # flake packages
+    rexia = rexia.packages.${pkgs.system}.default;
   });
 }

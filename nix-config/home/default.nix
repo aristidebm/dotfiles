@@ -8,6 +8,7 @@
     ./modules/fonts.nix
     ./modules/programming.nix
     ./modules/services.nix
+    ./modules/rex.nix
     ./modules/mango.nix
     ./modules/dbus.nix
     ./modules/containers.nix

@@ -35,6 +35,15 @@
       url = "github:schembriaiden/helium-browser-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    rexia = {
+      url = "github:hackrdotsh/rexia";
+      # No inputs.nixpkgs.follows: a different nixpkgs makes a different
+      # build, which the Rexia binary cache doesn't have.
+    };
   };
 
   outputs = {
@@ -46,6 +55,8 @@
     neovim-nightly-overlay,
     handy,
     helium,
+    rex,
+    rexia,
     ...
   }:
 
@@ -57,12 +68,13 @@
       config.allowUnfree = true;
     };
     homeExtraSpecialArgs = {
-      inherit neovim-nightly-overlay pkgsUnstable helium;
+      inherit neovim-nightly-overlay pkgsUnstable helium rexia;
     };
     homeModules = {
       default = ./home;
       mango = mangowm.hmModules.mango;
       handy = handy.homeManagerModules.default;
+      rex = rex.homeManagerModules.default;
       standalone = {
         imports = [
           ./home
@@ -80,6 +92,7 @@
       modules = [
         homeModules.mango
         homeModules.handy
+        homeModules.rex
         homeModules.standalone
       ];
     };
@@ -102,6 +115,7 @@
             sharedModules = [
               homeModules.mango
               homeModules.handy
+              homeModules.rex
             ];
             backupFileExtension = "backup";
             extraSpecialArgs = homeExtraSpecialArgs;
