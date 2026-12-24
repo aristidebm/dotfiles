@@ -47,6 +47,9 @@ ___MY_VMOPTIONS_SHELL_FILE="${HOME}/.jetbrains.vmoptions.sh"; if [ -f "${___MY_V
 # Add custom script bin directory
 export PATH=$HOME/.local/bin:$PATH
 
+# Add custom script bin directory
+export PATH=$HOME/.nix-profile/bin:$PATH
+
 # Rust binaries
 export PATH=$HOME/.cargo/bin/:$PATH
 
