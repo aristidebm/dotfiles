@@ -74,6 +74,7 @@
        difftastic
        paseo-desktop
        glab-tui
+       herdr
      ;
     };
 }

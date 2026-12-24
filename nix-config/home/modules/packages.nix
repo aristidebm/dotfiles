@@ -106,6 +106,8 @@ in
       zed-editor
       ttyper
       xdg-utils
+      file
+      k9s
 
       # databases
       pgcli
