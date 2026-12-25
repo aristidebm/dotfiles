@@ -1,6 +1,6 @@
 multiplexer = "rex"
 
-import = ["$XDG_DATA_HOME/sesh/private.toml"]
+import = ["~/.local/share/sesh/private.toml"]
 
 [[session]]
 name = "Downloads"

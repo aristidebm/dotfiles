@@ -57,6 +57,9 @@ rex.bind("ctrl+b>ctrl+down",  "pane.resize", { direction = "down" })
 rex.bind("ctrl+b>shift+[", "pane.move", { direction = "left" })  -- {
 rex.bind("ctrl+b>shift+]", "pane.move", { direction = "right" }) -- }
 
+-- Break pane into its own tab (tmux: !)
+rex.bind("ctrl+b>shift+1", "pane.move_to_new_tab") -- ! (US layout)
+
 -- Sessions (tmux: s choose session, $ rename session)
 rex.bind("ctrl+b>s", "session.switch")
 rex.bind("ctrl+b>shift+4", "session.rename") -- $

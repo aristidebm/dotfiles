@@ -22,3 +22,5 @@ todo.md
 # Opencode stuffs
 .opencode
 *.diff
+
+**/.claude/settings.local.json
